@@ -21,21 +21,18 @@ export function Column({ stage }: ColumnProps) {
 
   const { setNodeRef, isOver } = useDroppable({ id: stage });
 
-  const accentBg = stageDef?.color.replace("border-", "bg-") ?? "";
-
   return (
     <>
       <div
-        className="flex flex-col rounded-2xl border min-w-[280px] w-[280px] max-h-[calc(100vh-140px)]"
+        className="kanban-column flex flex-col rounded-2xl min-w-[272px] w-[272px] max-h-[calc(100vh-160px)]"
         style={{
           background: "var(--bg-surface)",
-          borderColor: isOver ? "var(--accent)" : "var(--border)",
-          transition: "border-color 0.15s",
+          boxShadow: isOver
+            ? `0 0 0 2px var(--accent), var(--shadow-md)`
+            : "var(--shadow-sm)",
+          border: isOver ? "none" : "1px solid var(--border)",
         }}
       >
-        {/* Column top accent line */}
-        <div className={`h-1 rounded-t-2xl ${accentBg}`} />
-
         <ColumnHeader
           stage={stage}
           count={cards.length}
@@ -57,10 +54,11 @@ export function Column({ stage }: ColumnProps) {
 
           {cards.length === 0 && (
             <div
-              className="flex-1 flex items-center justify-center min-h-[80px] rounded-xl border-2 border-dashed text-xs"
+              className="flex-1 flex flex-col items-center justify-center min-h-[100px] rounded-xl border-2 border-dashed gap-1"
               style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
             >
-              Drop here or click +
+              <span className="text-[22px] opacity-40">+</span>
+              <span className="text-[11px]">Drop here or click +</span>
             </div>
           )}
         </div>

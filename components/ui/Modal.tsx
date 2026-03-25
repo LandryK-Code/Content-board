@@ -33,18 +33,19 @@ export function Modal({ open, onClose, children }: ModalProps) {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         className="absolute inset-0"
-        style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(4px)" }}
+        style={{ background: "rgba(17, 17, 17, 0.45)", backdropFilter: "blur(6px)" }}
       />
       <div
-        className="relative z-10 w-full max-w-2xl rounded-2xl border overflow-hidden shadow-2xl"
+        className="modal-content relative z-10 w-full max-w-2xl rounded-2xl overflow-hidden"
         style={{
           background: "var(--bg-elevated)",
-          borderColor: "var(--border)",
+          boxShadow: "0 24px 64px rgba(0,0,0,0.18), 0 8px 24px rgba(0,0,0,0.10)",
+          border: "1px solid var(--border)",
         }}
       >
         {children}

@@ -17,6 +17,18 @@ interface CardModalProps {
   onClose: () => void;
 }
 
+const inputStyle = {
+  background: "var(--bg-base)",
+  borderColor: "var(--border)",
+  color: "var(--text-primary)",
+};
+
+const selectClass =
+  "px-2.5 py-1.5 rounded-xl border text-[13px] outline-none transition-all";
+
+const textareaClass =
+  "w-full px-3 py-2.5 rounded-xl border text-[13px] outline-none resize-none transition-all";
+
 export function CardModal({ card, defaultStage, open, onClose }: CardModalProps) {
   const { addCard, updateCard, deleteCard } = useBoard();
   const [form, setForm] = useState<Partial<ContentCard>>({});
@@ -46,7 +58,6 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
   }, [open, card, defaultStage]);
 
   function set<K extends keyof ContentCard>(key: K, value: ContentCard[K]) {
-    // Auto-init analytics when stage is set to published
     if (key === "stage" && value === "published") {
       setForm((prev) => {
         if (!prev.analytics) {
@@ -71,7 +82,6 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
       return;
     }
 
-    // Update analytics label when platform changes
     if (key === "platform" && form.analytics) {
       const label = PRIMARY_METRIC_BY_PLATFORM[value as string] ?? "Views";
       setForm((prev) => ({
@@ -106,12 +116,12 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
         <div className="max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div
-            className="px-6 pt-6 pb-4 border-b"
-            style={{ borderColor: "var(--border)" }}
+            className="px-6 pt-6 pb-4"
+            style={{ borderBottom: "1px solid var(--border)" }}
           >
             <div className="flex items-start justify-between gap-4">
               <input
-                className="flex-1 text-xl font-bold bg-transparent outline-none"
+                className="flex-1 text-[20px] font-bold bg-transparent outline-none placeholder:font-normal"
                 style={{ color: "var(--text-primary)" }}
                 placeholder="Card title..."
                 value={form.title ?? ""}
@@ -120,46 +130,36 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               />
               <button
                 onClick={onClose}
-                className="text-xl leading-none opacity-40 hover:opacity-80 transition-opacity mt-1"
-                style={{ color: "var(--text-primary)" }}
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-xl leading-none flex-shrink-0 transition-all hover:scale-110 active:scale-95"
+                style={{ color: "var(--text-muted)", background: "var(--bg-base)" }}
               >
                 ×
               </button>
             </div>
 
-            {/* Platform + Format + Stage row */}
+            {/* Meta row */}
             <div className="flex flex-wrap gap-3 mt-4">
               <div className="flex flex-col gap-1">
-                <label className="text-xs" style={{ color: "var(--text-muted)" }}>Platform</label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Platform</label>
                 <select
                   value={form.platform}
                   onChange={(e) => set("platform", e.target.value as ContentCard["platform"])}
-                  className="px-2 py-1.5 rounded-lg border text-sm outline-none"
-                  style={{
-                    background: "var(--bg-base)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                  }}
+                  className={selectClass}
+                  style={inputStyle}
                 >
                   {PLATFORMS.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.emoji} {p.label}
-                    </option>
+                    <option key={p.id} value={p.id}>{p.emoji} {p.label}</option>
                   ))}
                 </select>
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs" style={{ color: "var(--text-muted)" }}>Format</label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Format</label>
                 <select
                   value={form.format}
                   onChange={(e) => set("format", e.target.value as ContentCard["format"])}
-                  className="px-2 py-1.5 rounded-lg border text-sm outline-none"
-                  style={{
-                    background: "var(--bg-base)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                  }}
+                  className={selectClass}
+                  style={inputStyle}
                 >
                   {FORMATS.map((f) => (
                     <option key={f.id} value={f.id}>{f.label}</option>
@@ -168,16 +168,12 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs" style={{ color: "var(--text-muted)" }}>Stage</label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Stage</label>
                 <select
                   value={form.stage}
                   onChange={(e) => set("stage", e.target.value as Stage)}
-                  className="px-2 py-1.5 rounded-lg border text-sm outline-none"
-                  style={{
-                    background: "var(--bg-base)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                  }}
+                  className={selectClass}
+                  style={inputStyle}
                 >
                   {STAGES.map((s) => (
                     <option key={s.id} value={s.id}>{s.label}</option>
@@ -186,18 +182,14 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-xs" style={{ color: "var(--text-muted)" }}>Priority</label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Priority</label>
                 <select
                   value={form.priority ?? ""}
                   onChange={(e) => set("priority", (e.target.value || null) as ContentCard["priority"])}
-                  className="px-2 py-1.5 rounded-lg border text-sm outline-none"
-                  style={{
-                    background: "var(--bg-base)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                  }}
+                  className={selectClass}
+                  style={inputStyle}
                 >
-                  <option value="">No priority</option>
+                  <option value="">None</option>
                   <option value="low">Low</option>
                   <option value="medium">Medium</option>
                   <option value="high">High</option>
@@ -210,9 +202,7 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
           <div className="px-6 py-4 flex flex-col gap-4">
             {/* Tags */}
             <div>
-              <label className="text-xs font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>
-                Tags
-              </label>
+              <label className="text-[11px] font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>Tags</label>
               <TagInput
                 selectedTagIds={form.tagIds ?? []}
                 onChange={(ids) => set("tagIds", ids)}
@@ -221,65 +211,50 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
 
             {/* Script */}
             <div>
-              <label className="text-xs font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>
-                Script / Caption
-              </label>
+              <label className="text-[11px] font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>Script / Caption</label>
               <textarea
                 rows={4}
                 value={form.script ?? ""}
                 onChange={(e) => set("script", e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none focus:border-[var(--accent)] transition-colors"
-                style={{
-                  background: "var(--bg-base)",
-                  borderColor: "var(--border)",
-                  color: "var(--text-primary)",
-                }}
+                className={textareaClass}
+                style={inputStyle}
                 placeholder="Write your script, caption, or talking points..."
+                onFocus={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.boxShadow = "0 0 0 3px var(--accent-soft)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}
               />
             </div>
 
             {/* Notes */}
             <div>
-              <label className="text-xs font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>
-                Notes
-              </label>
+              <label className="text-[11px] font-medium block mb-1.5" style={{ color: "var(--text-muted)" }}>Notes</label>
               <textarea
                 rows={2}
                 value={form.notes ?? ""}
                 onChange={(e) => set("notes", e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border text-sm outline-none resize-none focus:border-[var(--accent)] transition-colors"
-                style={{
-                  background: "var(--bg-base)",
-                  borderColor: "var(--border)",
-                  color: "var(--text-primary)",
-                }}
+                className={textareaClass}
+                style={inputStyle}
                 placeholder="Shot list, director notes, reminders..."
+                onFocus={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.boxShadow = "0 0 0 3px var(--accent-soft)"; }}
+                onBlur={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "none"; }}
               />
             </div>
 
             {/* Due date + cover color */}
             <div className="flex gap-4">
               <div className="flex flex-col gap-1 flex-1">
-                <label className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-                  Due date
-                </label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Due date</label>
                 <input
                   type="date"
                   value={form.dueDate ?? ""}
                   onChange={(e) => set("dueDate", e.target.value || null)}
-                  className="px-3 py-2 rounded-lg border text-sm outline-none"
-                  style={{
-                    background: "var(--bg-base)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                    colorScheme: "dark",
-                  }}
+                  className="px-3 py-2 rounded-xl border text-[13px] outline-none transition-all"
+                  style={{ ...inputStyle, colorScheme: "light" }}
+                  onFocus={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; }}
+                  onBlur={(e) => { e.currentTarget.style.borderColor = "var(--border)"; }}
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-                  Card color
-                </label>
+                <label className="text-[11px] font-medium" style={{ color: "var(--text-muted)" }}>Card color</label>
                 <div className="flex gap-1.5 flex-wrap pt-1">
                   {COVER_COLORS.map((color) => {
                     const colorClass = color.replace("border-", "bg-").replace("-500", "-400");
@@ -287,8 +262,10 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
                       <button
                         key={color}
                         onClick={() => set("coverColor", color)}
-                        className={`w-5 h-5 rounded-full ${colorClass} transition-transform ${
-                          form.coverColor === color ? "scale-125 ring-2 ring-white/40" : "hover:scale-110"
+                        className={`w-5 h-5 rounded-full ${colorClass} transition-all ${
+                          form.coverColor === color
+                            ? "scale-125 ring-2 ring-offset-1 ring-gray-400"
+                            : "hover:scale-110"
                         }`}
                         aria-label={`Set cover color ${color}`}
                       />
@@ -298,7 +275,7 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               </div>
             </div>
 
-            {/* Analytics section (Published only) */}
+            {/* Analytics (Published only) */}
             {isPublished && form.analytics && (
               <CardModalAnalytics
                 analytics={form.analytics}
@@ -310,14 +287,14 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
 
           {/* Footer */}
           <div
-            className="px-6 py-4 border-t flex items-center justify-between gap-3"
-            style={{ borderColor: "var(--border)" }}
+            className="px-6 py-4 flex items-center justify-between gap-3"
+            style={{ borderTop: "1px solid var(--border)" }}
           >
             <div className="flex gap-2">
               {prevStage && (
                 <button
                   onClick={() => set("stage", prevStage.id)}
-                  className="px-3 py-1.5 rounded-lg border text-xs font-medium hover:bg-white/5 transition-colors"
+                  className="px-3 py-1.5 rounded-xl border text-[12px] font-medium transition-all hover:bg-gray-50"
                   style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
                 >
                   ← {prevStage.label}
@@ -326,7 +303,7 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               {nextStage && (
                 <button
                   onClick={() => set("stage", nextStage.id)}
-                  className="px-3 py-1.5 rounded-lg border text-xs font-medium hover:bg-white/5 transition-colors"
+                  className="px-3 py-1.5 rounded-xl border text-[12px] font-medium transition-all hover:bg-gray-50"
                   style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
                 >
                   {nextStage.label} →
@@ -338,7 +315,8 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               {card && (
                 <button
                   onClick={() => setConfirmDelete(true)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium text-rose-400 hover:bg-rose-500/10 transition-colors"
+                  className="px-3 py-1.5 rounded-xl text-[12px] font-medium transition-all hover:scale-105"
+                  style={{ color: "#D92B2B", background: "#FFF0F0" }}
                 >
                   Delete
                 </button>
@@ -346,7 +324,7 @@ export function CardModal({ card, defaultStage, open, onClose }: CardModalProps)
               <button
                 onClick={save}
                 disabled={!form.title?.trim()}
-                className="px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="px-5 py-1.5 rounded-xl text-[13px] font-semibold transition-all hover:scale-105 active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{ background: "var(--accent)", color: "white" }}
               >
                 {card ? "Save" : "Create"}

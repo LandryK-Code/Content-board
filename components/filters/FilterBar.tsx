@@ -28,26 +28,56 @@ export function FilterBar() {
 
   return (
     <div
-      className="flex flex-wrap items-center gap-3 px-6 py-3 border-b"
-      style={{ borderColor: "var(--border)" }}
+      className="flex flex-wrap items-center gap-2.5 px-8 py-3"
+      style={{
+        background: "var(--bg-surface)",
+        borderBottom: "1px solid var(--border)",
+      }}
     >
-      {/* Search */}
-      <input
-        type="search"
-        value={filterState.search}
-        onChange={(e) => setFilter({ search: e.target.value })}
-        placeholder="Search cards..."
-        className="px-3 py-1.5 rounded-lg border text-sm outline-none transition-colors"
-        style={{
-          background: "var(--bg-surface)",
-          borderColor: "var(--border)",
-          color: "var(--text-primary)",
-          width: "180px",
-        }}
-      />
+      {/* Search input */}
+      <div className="relative">
+        <svg
+          className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          style={{ color: "var(--text-muted)" }}
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input
+          type="search"
+          value={filterState.search}
+          onChange={(e) => setFilter({ search: e.target.value })}
+          placeholder="Search cards..."
+          className="pl-8 pr-3 py-1.5 rounded-full border text-[13px] outline-none transition-all"
+          style={{
+            background: "var(--bg-base)",
+            borderColor: "var(--border)",
+            color: "var(--text-primary)",
+            width: "170px",
+          }}
+          onFocus={(e) => {
+            e.currentTarget.style.borderColor = "var(--accent)";
+            e.currentTarget.style.boxShadow = "0 0 0 3px var(--accent-soft)";
+          }}
+          onBlur={(e) => {
+            e.currentTarget.style.borderColor = "var(--border)";
+            e.currentTarget.style.boxShadow = "none";
+          }}
+        />
+      </div>
 
-      {/* Platform filters */}
-      <div className="flex gap-1.5">
+      {/* Divider */}
+      <div className="w-px h-5" style={{ background: "var(--border)" }} />
+
+      {/* Platform emoji toggles */}
+      <div className="flex gap-1">
         {PLATFORMS.map((p) => {
           const active = filterState.platforms.includes(p.id);
           return (
@@ -55,9 +85,12 @@ export function FilterBar() {
               key={p.id}
               onClick={() => togglePlatform(p.id)}
               title={p.label}
-              className={`text-base w-8 h-8 rounded-lg border transition-all ${
-                active ? "bg-white/10 border-white/30" : "border-transparent hover:bg-white/5"
-              }`}
+              className="text-[15px] w-8 h-8 rounded-xl border transition-all hover:scale-105 active:scale-95"
+              style={{
+                background: active ? "var(--accent-soft)" : "var(--bg-base)",
+                borderColor: active ? "var(--accent)" : "transparent",
+                boxShadow: active ? "0 0 0 1px var(--accent)" : "none",
+              }}
             >
               {p.emoji}
             </button>
@@ -67,30 +100,38 @@ export function FilterBar() {
 
       {/* Tag filters */}
       {state.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5">
-          {state.tags.map((tag) => {
-            const active = filterState.tagIds.includes(tag.id);
-            return (
-              <button
-                key={tag.id}
-                onClick={() => toggleTag(tag.id)}
-                className={`transition-opacity ${active ? "opacity-100" : "opacity-50 hover:opacity-75"}`}
-              >
-                <TagPill label={tag.label} color={tag.color} small />
-              </button>
-            );
-          })}
-        </div>
+        <>
+          <div className="w-px h-5" style={{ background: "var(--border)" }} />
+          <div className="flex flex-wrap gap-1.5">
+            {state.tags.map((tag) => {
+              const active = filterState.tagIds.includes(tag.id);
+              return (
+                <button
+                  key={tag.id}
+                  onClick={() => toggleTag(tag.id)}
+                  className="transition-all hover:scale-105 active:scale-95"
+                  style={{ opacity: active ? 1 : 0.45 }}
+                >
+                  <TagPill label={tag.label} color={tag.color} small />
+                </button>
+              );
+            })}
+          </div>
+        </>
       )}
 
       {/* Clear filters */}
       {hasFilters && (
         <button
           onClick={clearFilter}
-          className="text-xs hover:underline"
-          style={{ color: "var(--text-muted)" }}
+          className="text-[12px] px-3 py-1 rounded-full border transition-all hover:scale-105"
+          style={{
+            color: "var(--accent)",
+            borderColor: "var(--accent)",
+            background: "var(--accent-soft)",
+          }}
         >
-          Clear filters
+          Clear ×
         </button>
       )}
     </div>

@@ -22,7 +22,7 @@ export function ConfirmDialog({ open, onClose, onConfirm, message }: ConfirmDial
         <div className="flex gap-3 justify-center">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg text-sm font-medium border transition-colors hover:bg-white/5"
+            className="px-4 py-2 rounded-xl text-sm font-medium border transition-all hover:bg-gray-50"
             style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
           >
             Cancel
@@ -32,7 +32,8 @@ export function ConfirmDialog({ open, onClose, onConfirm, message }: ConfirmDial
               onConfirm();
               onClose();
             }}
-            className="px-4 py-2 rounded-lg text-sm font-medium bg-rose-500 hover:bg-rose-600 text-white transition-colors"
+            className="px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
+            style={{ background: "var(--accent)" }}
           >
             Delete
           </button>
